@@ -13,6 +13,8 @@ public class Nuez {
 	private int alto;
 	private int vida;
 	private boolean seleccionada;
+	private int fila;
+	private int columna;
 	private boolean disponible;
 	private Image imgNuez;
 
@@ -35,6 +37,19 @@ public class Nuez {
 	}
 	public double getAlto() {
 		return alto;
+	}
+	
+	public int getFila() {
+		return this.fila;
+	}
+	
+	public int getColumna() {
+		return this.columna;
+	}
+	
+	public void setCelda(int fila, int col) {
+		this.fila = fila;
+		this.columna = col;
 	}
 	public int getVida() {
 		return vida;

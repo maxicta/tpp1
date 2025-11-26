@@ -15,6 +15,8 @@ public class Planta {
 	private int vida;
 	private boolean disponible;
 	private boolean seleccionada;
+	private int fila;
+	private int columna;
 	private Image imgPlanta;
 	
 	Planta(int x, int y, int alto, int ancho, int vida, boolean disponible, boolean seleccionada){
@@ -39,6 +41,19 @@ public class Planta {
 	}
 	public double getAlto() {
 		return alto;
+	}
+	
+	public int getFila() {
+		return this.fila;
+	}
+	
+	public int getColumna() {
+		return this.columna;
+	}
+	
+	public void setCelda(int fila, int col) {
+		this.fila = fila;
+		this.columna = col;
 	}
 	
 	
