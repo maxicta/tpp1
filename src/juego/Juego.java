@@ -135,8 +135,16 @@ public class Juego extends InterfaceJuego {
 				}
 
 				if (entorno.estaPresionado(entorno.BOTON_IZQUIERDO) && p.getSeleccionada()) {
+					
+					int fila = filaDe(entorno.mouseY());
+					int col = columnaDe(entorno.mouseX());
+					
+					if (fila >= 0 && col >= 0 && celdaLibrePlanta(fila,col)) {
+						
 					p.situarse(entorno.mouseX(), entorno.mouseY());
+					p.setCelda(fila,col);
 					cooldownPlant = 200;
+					}
 				}
 
 				boolean zombieEnLinea = false;
@@ -185,8 +193,15 @@ public class Juego extends InterfaceJuego {
 				}
 
 				if (entorno.estaPresionado(entorno.BOTON_IZQUIERDO) && n.getSeleccionada()) {
+					
+					int fila = filaDe(entorno.mouseY());
+					int col = columnaDe(entorno.mouseX());
+					
+					if (fila >= 0 && col >= 0 && celdaLibreNuez(fila,col)) {
+						n.setCelda(fila, col);
 					n.situarse(entorno.mouseX(), entorno.mouseY());
 					cooldownNuez = 200;
+					}
 				}
 			}
 		}
@@ -307,6 +322,43 @@ public class Juego extends InterfaceJuego {
 			}
 		}
 	}
+	
+	public int columnaDe(int x) {
+		 if (x >= 180 && x <= 269) return 0;
+		    if (x >= 270 && x <= 359) return 1;
+		    if (x >= 360 && x <= 449) return 2;
+		    if (x >= 450 && x <= 540) return 3;
+		    if (x >= 541 && x <= 630) return 4;
+		    return -1;
+	}
+	
+	public int filaDe(int y) {
+	    if (y >= 180 && y <= 269) return 0;
+	    if (y >= 270 && y <= 359) return 1;
+	    if (y >= 360 && y <= 449) return 2;
+	    if (y >= 450 && y <= 540) return 3;
+	    if (y >= 541 && y <= 630) return 4;
+	    return -1;
+	}
+	
+	public boolean celdaLibrePlanta(int fila, int col) {
+	    for (Planta p : plantas) {
+	        if (p != null && p.getFila() == fila && p.getColumna() == col) {
+	            return false;
+	        }
+	    }
+	    return true;
+	}
+	
+	public boolean celdaLibreNuez(int fila, int col) {
+	    for (Nuez n : nuez) {
+	        if (n != null && n.getFila() == fila && n.getColumna() == col) {
+	            return false;
+	        }
+	    }
+	    return true;
+	}
+
 
 	public boolean cursorDentro(Planta a, int mx, int my, int d) {
 		return ((a.getX() - mx) * (a.getX() - mx) + (a.getY() - my) * (a.getY() - my)) < d * d;
